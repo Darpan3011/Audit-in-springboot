@@ -1,5 +1,6 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -33,6 +34,7 @@ public class User implements UserDetails {
     private String email;
 
     @Override
+    @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_USER"));
     }
@@ -55,5 +57,18 @@ public class User implements UserDetails {
     @Override
     public boolean isEnabled() {
         return true;
+    }
+
+    public User(int id, String name, String email, String password){
+        this.id = id;
+        this.username = name;
+        this.email = email;
+        this.password = password;
+    }
+
+    public User(String name, String email, String password){
+        this.username = name;
+        this.email = email;
+        this.password = password;
     }
 }
